@@ -1658,12 +1658,233 @@ body, html {
   border-color: #64748B;
 }
 
-.cv-filter-btn.active, .cv-theme-btn.active {
+.cv-filter-btn.active, .cv-theme-btn.active,
+.cv-filter-btn.filter-active, .cv-theme-btn.theme-active {
   background: #2563EB;
   border-color: #60A5FA;
   color: #FFF;
   font-weight: 700;
   box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Interactive CV Studio Upgrades */
+.cv-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0F172A;
+  color: #FACC15;
+  border: 2px solid #F59E0B;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 100001;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  animation: fadeInToast 0.2s ease-out;
+}
+
+@keyframes fadeInToast {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cv-meter-badge {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34D399;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cv-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #1E293B;
+}
+
+.cv-jump-pill {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid #334155;
+  color: #94A3B8;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cv-jump-pill:hover {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFF;
+}
+
+.cv-spotlight-banner {
+  max-width: 860px;
+  margin: 0 auto 12px auto;
+  background: linear-gradient(90deg, #1E3A8A, #0F172A);
+  border: 1px solid #3B82F6;
+  color: #E0F2FE;
+  padding: 8px 14px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.cv-spotlight-clear {
+  background: #EF4444;
+  color: #FFF;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cv-xray-mark {
+  background: rgba(250, 204, 21, 0.35);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 3px;
+  border-bottom: 2px solid #F59E0B;
+  font-weight: 600;
+}
+
+.printable-paper.theme-terminal .cv-xray-mark {
+  background: rgba(16, 185, 129, 0.25);
+  border-bottom-color: #10B981;
+  color: #6EE7B7;
+}
+
+.res-section-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-collapsible-title {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cv-collapsible-title:hover {
+  opacity: 0.85;
+}
+
+.cv-collapse-caret {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.cv-section-collapsed {
+  display: none !important;
+}
+
+.cv-inline-action-btn {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cv-inline-action-btn:hover {
+  background: #2563EB;
+  color: #FFF;
+}
+
+.cv-skill-hint {
+  font-size: 10.5px;
+  color: #64748B;
+  font-family: var(--font-body);
+}
+
+.cv-skill-pills-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.cv-skill-pill {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cv-skill-pill:hover {
+  background: #DBEAFE;
+  border-color: #3B82F6;
+  color: #1E40AF;
+  transform: translateY(-1px);
+}
+
+.cv-skill-pill.is-selected {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+.printable-paper.theme-terminal .cv-skill-pill {
+  background: #1E293B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+.printable-paper.theme-terminal .cv-skill-pill.is-selected {
+  background: #10B981;
+  border-color: #059669;
+  color: #020617;
+}
+
+.skill-spotlight-hit {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-left: 3px solid #2563EB !important;
+  padding-left: 6px !important;
+  border-radius: 2px;
+}
+
+.skill-spotlight-dim {
+  opacity: 0.35 !important;
+  transition: opacity 0.2s ease;
+}
+
+.print-only-sep {
+  display: none;
 }
 
 .boss-resume-scroll {
@@ -2465,10 +2686,45 @@ body, html {
     filter: none !important;
   }
 
-  .filter-highlight {
+  .filter-highlight,
+  .skill-spotlight-hit {
     background: transparent !important;
     border-left: none !important;
     padding-left: 0 !important;
+  }
+
+  .skill-spotlight-dim {
+    opacity: 1 !important;
+  }
+
+  .cv-section-collapsed {
+    display: block !important;
+  }
+
+  .cv-xray-mark {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    font-weight: inherit !important;
+  }
+
+  .cv-skill-pills-wrap {
+    display: inline !important;
+    margin-left: 4px !important;
+  }
+
+  .cv-skill-pill {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    box-shadow: none !important;
+  }
+
+  .print-only-sep {
+    display: inline !important;
   }
 
   #boss-resume-modal {
