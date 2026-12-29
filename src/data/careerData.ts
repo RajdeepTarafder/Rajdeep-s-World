@@ -155,7 +155,7 @@ export const INITIAL_CAREER_DATA: CareerData = {
       degree: "M.Sc. Tech in Applied Geology",
       institution: "Indian Institute of Technology (ISM), Dhanbad",
       period: "2020 – 2023",
-      score: "7.36 CGPA",
+      score: "8.2 CGPA",
       honors: "First Class"
     },
     {
